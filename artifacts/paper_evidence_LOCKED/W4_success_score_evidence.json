@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-03-23T04:52:31.207349+00:00",
+  "success_score_mode": "shap_weighted",
+  "cases": [
+    {
+      "case": "full",
+      "kol_id": "w4_full_case",
+      "result": {
+        "success_score": 79.79,
+        "success_label": "High",
+        "confidence": 0.74,
+        "factors": {
+          "engagement_component": 50.19,
+          "reach_component": 100.0,
+          "consistency_component": 93.57,
+          "growth_component": 100.0,
+          "w_engagement": 0.38,
+          "w_reach": 0.27,
+          "w_consistency": 0.2,
+          "w_growth": 0.15
+        },
+        "fallback_used": false,
+        "reason_code": null,
+        "method": "shap_weighted_proxy"
+      }
+    },
+    {
+      "case": "partial",
+      "kol_id": "w4_partial_case",
+      "result": {
+        "success_score": 65.99,
+        "success_label": "Medium",
+        "confidence": 0.52,
+        "factors": {
+          "engagement_component": 21.26,
+          "reach_component": 87.96,
+          "consistency_component": 95.8,
+          "growth_component": 100.0,
+          "w_engagement": 0.38,
+          "w_reach": 0.27,
+          "w_consistency": 0.2,
+          "w_growth": 0.15
+        },
+        "fallback_used": true,
+        "reason_code": "missing_history",
+        "method": "shap_weighted_proxy"
+      }
+    },
+    {
+      "case": "coldstart",
+      "kol_id": "w4_coldstart_case",
+      "result": {
+        "success_score": 33.42,
+        "success_label": "Low",
+        "confidence": 0.52,
+        "factors": {
+          "engagement_component": 2.4,
+          "reach_component": 59.09,
+          "consistency_component": 70.0,
+          "growth_component": 17.0,
+          "w_engagement": 0.38,
+          "w_reach": 0.27,
+          "w_consistency": 0.2,
+          "w_growth": 0.15
+        },
+        "fallback_used": true,
+        "reason_code": "missing_history",
+        "method": "shap_weighted_proxy"
+      }
+    }
+  ]
+}

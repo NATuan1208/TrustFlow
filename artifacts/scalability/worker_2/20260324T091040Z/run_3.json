@@ -1,0 +1,26 @@
+{
+  "run_name": "run_3",
+  "samples": {
+    "observed": 25,
+    "tracked": 25,
+    "timeout_missed": 0
+  },
+  "latency_seconds": {
+    "avg": 34.3231658744812,
+    "p50": 35.26993680000305,
+    "p95": 51.631749582290645,
+    "p99": 54.312791633605954,
+    "max": 55.03305387496948,
+    "pass_rate_under_sla": 0.24,
+    "sla_seconds": 30.0,
+    "sla_pass": false
+  },
+  "throughput": {
+    "target_eps": 81.309288370096,
+    "avg_wall_eps": 81.309288370096,
+    "avg_producer_eps": 7514.193792072808,
+    "max_producer_eps": 10840.095625767268,
+    "send_wall_seconds": 59.03384590148926,
+    "total_events": 4800
+  }
+}

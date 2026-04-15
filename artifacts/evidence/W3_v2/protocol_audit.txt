@@ -1,0 +1,18 @@
+W3-STEP1 Protocol Audit
+generated_at=2026-03-23T10:31:40.284280+00:00
+
+[A] Current training split from code
+- Source: models/trust/data_loader.py::load_training_data
+- train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+- Effective split: train=80%, test=20% (stratified)
+
+[B] Current early stopping eval set from code
+- Source: models/trust/train_lgbm_optuna.py
+- Final model uses valid_sets=[test_data] with early_stopping
+- Conclusion: early stopping references test set (issue confirmed)
+
+[C] Where 0.9423 comes from
+- Source: models/reports/lgbm_optuna_metrics.json
+- roc_auc is computed on y_test with final model predictions
+- best_cv_auc is separate and comes from Optuna CV objective
+- Therefore 0.9423 is test ROC-AUC from final model (with test used in ES)

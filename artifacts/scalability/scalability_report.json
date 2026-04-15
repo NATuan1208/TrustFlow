@@ -1,0 +1,31 @@
+{
+  "experiment": "Spark Worker Scalability - 1 vs 2 workers",
+  "hardware": "Windows host, Docker Desktop Linux engine, 16GB RAM",
+  "benchmark_protocol": "3 runs x 60s, warmup=1, samples=25/run, rate=80 ev/s, SLA=30s",
+  "worker_1": {
+    "p50_mean": 34.962,
+    "p50_std": 1.059,
+    "p95_mean": 53.642,
+    "p95_std": 3.145,
+    "p99_mean": 55.891,
+    "pass_rate_mean": 28.0,
+    "pass_rate_std": 10.6
+  },
+  "worker_2": {
+    "p50_mean": 34.928,
+    "p50_std": 1.662,
+    "p95_mean": 53.761,
+    "p95_std": 3.328,
+    "p99_mean": 56.015,
+    "pass_rate_mean": 29.3,
+    "pass_rate_std": 9.2
+  },
+  "improvement": {
+    "p50_reduction_s": 0.034,
+    "p95_reduction_s": -0.119,
+    "p50_pct_improvement": "0.1%",
+    "p95_pct_improvement": "-0.2%",
+    "sla_pass_gain_pct": 1.3
+  },
+  "scaling_observation": "sublinear"
+}

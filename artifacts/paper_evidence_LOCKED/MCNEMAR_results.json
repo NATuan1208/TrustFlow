@@ -1,0 +1,103 @@
+{
+  "generated_at_utc": "2026-03-23T15:59:00.299104+00:00",
+  "protocol": {
+    "dataset": "Twitter Human-Bot Dataset",
+    "split": "70/10/20",
+    "seed": 42,
+    "stratified": true,
+    "test_size_n": 7488,
+    "notes": "No retraining. Frozen artifacts only."
+  },
+  "models": {
+    "LightGBM+Optuna": {
+      "status": "loaded",
+      "path": "D:\\SinhVien\\UIT_HocChinhKhoa\\HK1 2025 - 2026\\Bigdata_IE212\\DoAn\\kol-platform\\models\\artifacts\\trust\\lgbm_optuna_model.pkl"
+    },
+    "XGBoost": {
+      "status": "loaded",
+      "path": "D:\\SinhVien\\UIT_HocChinhKhoa\\HK1 2025 - 2026\\Bigdata_IE212\\DoAn\\kol-platform\\models\\artifacts\\trust\\xgb_optuna_model.pkl"
+    },
+    "RandomForest": {
+      "status": "retrained_saved",
+      "path": "D:\\SinhVien\\UIT_HocChinhKhoa\\HK1 2025 - 2026\\Bigdata_IE212\\DoAn\\kol-platform\\models\\artifacts\\trust\\rf_model.pkl"
+    },
+    "LogisticRegression": {
+      "status": "retrained_saved",
+      "path": "D:\\SinhVien\\UIT_HocChinhKhoa\\HK1 2025 - 2026\\Bigdata_IE212\\DoAn\\kol-platform\\models\\artifacts\\trust\\lr_model.pkl"
+    }
+  },
+  "comparisons": {
+    "LightGBM+Optuna_vs_XGBoost": {
+      "status": "computed",
+      "name_a": "LightGBM+Optuna",
+      "name_b": "XGBoost",
+      "contingency": {
+        "both_correct": 6394,
+        "a_only": 225,
+        "b_only": 177,
+        "both_wrong": 692,
+        "b_plus_c": 402
+      },
+      "test_config": {
+        "exact": false,
+        "correction": true,
+        "method": "chi2_yates"
+      },
+      "chi2": 5.4950248756218905,
+      "p_value": 0.019070656467270502,
+      "significant_p_lt_0_05": true
+    },
+    "LightGBM+Optuna_vs_RandomForest": {
+      "status": "computed",
+      "name_a": "LightGBM+Optuna",
+      "name_b": "RandomForest",
+      "contingency": {
+        "both_correct": 6482,
+        "a_only": 137,
+        "b_only": 105,
+        "both_wrong": 764,
+        "b_plus_c": 242
+      },
+      "test_config": {
+        "exact": false,
+        "correction": true,
+        "method": "chi2_yates"
+      },
+      "chi2": 3.9710743801652892,
+      "p_value": 0.0462882295756251,
+      "significant_p_lt_0_05": true
+    },
+    "LightGBM+Optuna_vs_LogisticRegression": {
+      "status": "computed",
+      "name_a": "LightGBM+Optuna",
+      "name_b": "LogisticRegression",
+      "contingency": {
+        "both_correct": 5764,
+        "a_only": 855,
+        "b_only": 252,
+        "both_wrong": 617,
+        "b_plus_c": 1107
+      },
+      "test_config": {
+        "exact": false,
+        "correction": true,
+        "method": "chi2_yates"
+      },
+      "chi2": 327.37488708220417,
+      "p_value": 3.5854797847178645e-73,
+      "significant_p_lt_0_05": true
+    }
+  },
+  "table1_mcnemar_supplement": {
+    "LGBM_vs_RF": {
+      "chi2": 3.9710743801652892,
+      "p_value": 0.0462882295756251,
+      "significant": true
+    },
+    "LGBM_vs_LR": {
+      "chi2": 327.37488708220417,
+      "p_value": 3.5854797847178645e-73,
+      "significant": true
+    }
+  }
+}

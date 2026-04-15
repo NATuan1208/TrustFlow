@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph LocalCluster[Local Physical Cluster (Windows 11)]
+      SCRAPER[Selenium TikTok Scraper]
+    end
+
+    SCRAPER --> RP[Redpanda / Kafka]
+
+    subgraph C1[Dockerized TRUSTFLOW Stack (9 services)]
+      RP --> SPARK[Spark Structured Streaming]
+      SPARK --> REDIS[Redis\nDual-role: state + online feature store]
+      RP --> BATCH[Batch ETL]
+      BATCH --> MINIO[MinIO Data Lake]
+      BATCH --> PG[(PostgreSQL)]
+      MINIO --> TRINO[Trino]
+      REDIS --> API[FastAPI Serving]
+      TRINO --> API
+      REDIS --> GRAFANA[Grafana Monitoring]
+      API --> GRAFANA
+    end
+
+    classDef svc fill:#EAF2FF,stroke:#2B4C7E,stroke-width:1px,color:#12243A;
+    class RP,SPARK,REDIS,BATCH,MINIO,PG,TRINO,API,GRAFANA svc;

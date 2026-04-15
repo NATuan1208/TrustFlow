@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-03-23T10:31:52.606941+00:00",
+  "protocol": {
+    "dataset": "twitter-human-bot",
+    "split": "70/10/20 (train/val/test)",
+    "random_state": 42,
+    "stratified": true,
+    "early_stopping_set": "val (10%) \u2014 separate from test",
+    "original_issue": "previous protocol used test set for early stopping",
+    "fix_applied": true
+  },
+  "class_distribution": {
+    "bot_rate_total": 0.331882,
+    "bot_rate_test": 0.331864,
+    "note": "imbalanced dataset \u2014 PR-AUC reported alongside ROC-AUC"
+  },
+  "model_comparison": {
+    "LogisticRegression": {
+      "roc_auc": 0.8559,
+      "pr_auc": 0.6914,
+      "accuracy": 0.7941,
+      "f1": 0.7987
+    },
+    "RandomForest": {
+      "roc_auc": 0.9373,
+      "pr_auc": 0.9043,
+      "accuracy": 0.8821,
+      "f1": 0.8799
+    },
+    "XGBoost": {
+      "roc_auc": 0.9385,
+      "pr_auc": 0.9063,
+      "accuracy": 0.8861,
+      "f1": 0.8843
+    },
+    "LightGBM_Optuna": {
+      "roc_auc": 0.9429,
+      "pr_auc": 0.9125,
+      "accuracy": 0.8866,
+      "f1": 0.8848,
+      "early_stopping_fix": "applied",
+      "val_set_used_for_es": true
+    }
+  },
+  "best_model": "LightGBM_Optuna",
+  "paper_claim_update": {
+    "old_claim": "ROC-AUC 0.9423 (early stopping used test set)",
+    "new_claim": "ROC-AUC 0.9429 (clean held-out test, val set for ES)"
+  }
+}

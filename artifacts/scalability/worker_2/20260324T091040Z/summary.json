@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "generated_at": "2026-03-24T09:15:36.800819+00:00",
+    "run_tag": "scalability_2workers",
+    "seed": 42,
+    "kafka_bootstrap": "localhost:19092",
+    "kafka_topic": "kol.videos.raw",
+    "redis_host": "localhost",
+    "redis_port": 6379,
+    "redis_db": 0,
+    "redis_key_template": "trending:tiktok:{username}",
+    "rate_eps": 80,
+    "duration_seconds": 60,
+    "sample_size": 25,
+    "timeout_seconds": 120,
+    "sla_seconds": 30.0,
+    "warmup_runs": 1,
+    "measured_runs": 3,
+    "spark_preflight": {
+      "spark_master_ui": "http://localhost:8080",
+      "spark_workers_active": 2,
+      "spark_workers_required": 2,
+      "spark_workers": [
+        {
+          "id": "worker-20260324090620-172.19.0.10-37707",
+          "host": "172.19.0.10",
+          "port": 37707,
+          "cores": 2,
+          "memory": 2048,
+          "state": "ALIVE"
+        },
+        {
+          "id": "worker-20260324085548-172.19.0.8-42941",
+          "host": "172.19.0.8",
+          "port": 42941,
+          "cores": 2,
+          "memory": 2048,
+          "state": "ALIVE"
+        }
+      ],
+      "status": "passed"
+    }
+  },
+  "runs": [
+    {
+      "run_name": "run_1",
+      "samples": {
+        "observed": 25,
+        "tracked": 25,
+        "timeout_missed": 0
+      },
+      "latency_seconds": {
+        "avg": 37.74614085197449,
+        "p50": 36.39226269721985,
+        "p95": 57.59657263755797,
+        "p99": 59.15576251983643,
+        "max": 59.39576578140259,
+        "pass_rate_under_sla": 0.24,
+        "sla_seconds": 30.0,
+        "sla_pass": false
+      },
+      "throughput": {
+        "target_eps": 81.30051429654554,
+        "avg_wall_eps": 81.30051429654554,
+        "avg_producer_eps": 6858.623434997661,
+        "max_producer_eps": 10685.444239220431,
+        "send_wall_seconds": 59.04021692276001,
+        "total_events": 4800
+      }
+    },
+    {
+      "run_name": "run_2",
+      "samples": {
+        "observed": 25,
+        "tracked": 25,
+        "timeout_missed": 0
+      },
+      "latency_seconds": {
+        "avg": 32.216084804534916,
+        "p50": 33.120564699172974,
+        "p95": 52.05552353858947,
+        "p99": 54.575473356246945,
+        "max": 55.05557417869568,
+        "pass_rate_under_sla": 0.4,
+        "sla_seconds": 30.0,
+        "sla_pass": false
+      },
+      "throughput": {
+        "target_eps": 81.27973259859701,
+        "avg_wall_eps": 81.27973259859701,
+        "avg_producer_eps": 7728.251453989965,
+        "max_producer_eps": 10501.840943945417,
+        "send_wall_seconds": 59.055312395095825,
+        "total_events": 4800
+      }
+    },
+    {
+      "run_name": "run_3",
+      "samples": {
+        "observed": 25,
+        "tracked": 25,
+        "timeout_missed": 0
+      },
+      "latency_seconds": {
+        "avg": 34.3231658744812,
+        "p50": 35.26993680000305,
+        "p95": 51.631749582290645,
+        "p99": 54.312791633605954,
+        "max": 55.03305387496948,
+        "pass_rate_under_sla": 0.24,
+        "sla_seconds": 30.0,
+        "sla_pass": false
+      },
+      "throughput": {
+        "target_eps": 81.309288370096,
+        "avg_wall_eps": 81.309288370096,
+        "avg_producer_eps": 7514.193792072808,
+        "max_producer_eps": 10840.095625767268,
+        "send_wall_seconds": 59.03384590148926,
+        "total_events": 4800
+      }
+    }
+  ],
+  "aggregated_metrics": {
+    "p50_mean": 34.927588065465294,
+    "p50_std": 1.662499305153445,
+    "p95_mean": 53.76128191947936,
+    "p95_std": 3.328210819741477,
+    "p99_mean": 56.01467583656311,
+    "p99_std": 2.7234297467954165,
+    "max_mean": 56.49479794502258,
+    "max_std": 2.5123370756734547,
+    "avg_wall_eps_mean": 81.29651175507952,
+    "avg_wall_eps_std": 0.015178971008128062,
+    "max_producer_eps_mean": 10675.793602977705,
+    "max_producer_eps_std": 169.33371940791184,
+    "pass_rate_mean": 0.29333333333333333,
+    "pass_rate_std": 0.09237604307034014
+  }
+}

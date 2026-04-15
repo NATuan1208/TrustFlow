@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-03-23T10:44:24.752744+00:00",
+  "experiment": "Diversity Paradox in Bayesian-Optimized Ensemble Stacking",
+  "dataset": "twitter-human-bot, test split from W3-STEP1 (seed=42)",
+  "individual_models": {
+    "XGBoost_baseline": {
+      "roc_auc": 0.937
+    },
+    "LightGBM_baseline": {
+      "roc_auc": 0.9413
+    },
+    "XGBoost_Optuna": {
+      "roc_auc": 0.9721
+    },
+    "LightGBM_Optuna": {
+      "roc_auc": 0.9653
+    }
+  },
+  "ensemble_comparison": {
+    "Ensemble_baseline": {
+      "roc_auc": 0.9411,
+      "composition": "avg(XGB_base, LGBM_base)"
+    },
+    "Ensemble_Optuna": {
+      "roc_auc": 0.9698,
+      "composition": "avg(XGB_optuna, LGBM_optuna)"
+    }
+  },
+  "diversity_analysis": {
+    "pairwise_corr_baseline": 0.977469,
+    "pairwise_corr_optuna": 0.984317,
+    "diversity_loss": 0.0068,
+    "paradox_confirmed": false,
+    "interpretation": "Higher correlation after Optuna tuning indicates convergence of decision boundaries, reducing ensemble benefit"
+  },
+  "paradox_delta": {
+    "individual_gain_xgb": 0.0351,
+    "individual_gain_lgbm": 0.024,
+    "ensemble_change": 0.0287,
+    "note": "Individual gains do not always translate to ensemble gain due to diversity loss"
+  }
+}

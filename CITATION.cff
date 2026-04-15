@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: TRUSTFLOW
+authors:
+  - family-names: Nguyen
+    given-names: Anh Tuan
+    affiliation: University of Information Technology, VNU-HCM
+  - family-names: Phan
+    given-names: Thi Xuan Tien
+    affiliation: University of Information Technology, VNU-HCM
+  - family-names: Ha
+    given-names: Minh Tan
+    affiliation: University of Information Technology, VNU-HCM
+message: "If you use this repository, please cite the TRUSTFLOW paper."
+preferred-citation:
+  type: conference-paper
+  title: "TRUSTFLOW: A Real-Time Hybrid Lambda Architecture for Multi-Dimensional KOL Trustworthiness Evaluation on Anti-Bot Social Platforms"
+  conference: Under review
+  year: 2026
+  publisher: IEEE
